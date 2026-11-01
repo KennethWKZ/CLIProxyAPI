@@ -199,6 +199,7 @@ func synthesizeFileAuths(ctx *SynthesisContext, fullPath string, data []byte) ([
 					}
 				}
 				coreauth.InheritFileAuthKind(auth, metadata)
+				coreauth.ApplyBaseURLFromMetadata(auth)
 				ApplyAuthExcludedModelsMeta(auth, perAccountExcluded, resolveSynthesizedFileAuthKind(auth))
 				auth.BindFileSnapshot(fullPath, data)
 			}
@@ -230,6 +231,7 @@ func synthesizeFileAuths(ctx *SynthesisContext, fullPath string, data []byte) ([
 	if errWeight := sdkauth.ApplyOAuthFileMetadata(a, metadata, false); errWeight != nil {
 		return nil, false, fmt.Errorf("invalid auth weight in %s: %w", filepath.Base(fullPath), errWeight)
 	}
+	coreauth.ApplyBaseURLFromMetadata(a)
 	ApplyAuthExcludedModelsMeta(a, perAccountExcluded, resolveSynthesizedFileAuthKind(a))
 	a.BindFileSnapshot(fullPath, data)
 	return []*coreauth.Auth{a}, false, nil

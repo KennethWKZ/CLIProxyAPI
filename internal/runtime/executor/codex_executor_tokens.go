@@ -39,7 +39,7 @@ func (e *CodexExecutor) CountTokens(ctx context.Context, auth *cliproxyauth.Auth
 		}
 	}
 
-	_, baseURL := codexCredsForRequest(ctx, auth, opts.Headers)
+	_, baseURL := codexCredsWithConfig(ctx, e.cfg, auth, opts.Headers)
 	persistent, _, err := helps.ApplyCodexRequestThinkingDocWithItems(doc, inputItems, req, opts, to, codexTargetsChatGPTBackend(ctx, auth, baseURL, opts.Headers), updatesChanged)
 	if err != nil {
 		return cliproxyexecutor.Response{}, err
